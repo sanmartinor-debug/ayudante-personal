@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Confirmar correo · Ayudante personal{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card">
+    <h1>Confirmar correo</h1>
+    <p class="muted">Confirma que tienes acceso a esta dirección para activar la cuenta.</p>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <button type="submit">Confirmar correo</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

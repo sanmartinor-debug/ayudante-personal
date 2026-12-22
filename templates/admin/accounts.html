@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Cuentas registradas · Ayudante personal{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="admin-card">
+    <p class="eyebrow">ADMINISTRACIÓN</p>
+    <h1>Cuentas registradas</h1>
+    <p class="muted">Solo muestra correo, estado, fecha y cantidad de chats. No muestra contraseñas ni conversaciones.</p>
+    {% if accounts %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Correo</th>
+              <th>Estado</th>
+              <th>Creada</th>
+              <th>Chats</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user, chat_count in accounts %}
+              <tr>
+                <td>{{ user.email }}</td>
+                <td>{{ "Administradora" if user.is_admin else ("Verificada" if user.email_verified else "Pendiente") }}</td>
+                <td>{{ user.created_at|datetimeformat }}</td>
+                <td>{{ chat_count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p>Todavía no hay cuentas.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

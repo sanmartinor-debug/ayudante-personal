@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayudante personal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="eyebrow">TU AYUDANTE PERSONAL</p>
+      <h1>¿Qué quieres saber?</h1>
+      <p class="subtitle">Buscaré información en la web y te mostraré las fuentes.</p>
+    </header>
+
+    <form class="search-form" method="post">
+      <label for="question">Tu pregunta</label>
+      <textarea id="question" name="question" maxlength="200" rows="3"
+                placeholder="Por ejemplo: ¿Cómo funciona la energía solar?"
+                required>{{ question }}</textarea>
+      <button type="submit">Buscar respuesta</button>
+    </form>
+
+    {% if error %}
+      <p class="notice error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if results %}
+      <section class="answer" aria-live="polite">
+        <h2>Esto es lo que encontré</h2>
+        <p class="answer-intro">
+          Estos resultados pueden ayudarte a responder: <strong>{{ question }}</strong>
+        </p>
+        <ol class="results">
+          {% for result in results %}
+            <li class="result">
+              <h3><a href="{{ result.href }}" target="_blank" rel="noopener noreferrer">{{ result.title }}</a></h3>
+              <p>{{ result.body }}</p>
+              <a class="source" href="{{ result.href }}" target="_blank" rel="noopener noreferrer">
+                Abrir fuente
+              </a>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+    {% elif question and not error %}
+      <p class="notice">No encontré resultados para esa pregunta. Prueba con otras palabras.</p>
+    {% endif %}
+
+    <footer>Las respuestas se basan en resultados web; revisa las fuentes para confirmar la información.</footer>
+  </main>
+</body>
+</html>

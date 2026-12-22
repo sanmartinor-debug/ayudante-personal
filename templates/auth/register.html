@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Crear cuenta · Ayudante personal{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card">
+    <p class="eyebrow">TU ESPACIO PRIVADO</p>
+    <h1>Crear cuenta</h1>
+    <p class="muted">Completa los tres campos. En esta versión local la cuenta se activa automáticamente; usa una contraseña de al menos 12 caracteres.</p>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <label for="{{ form.email.id }}">{{ form.email.label.text }}</label>
+      {{ form.email(autocomplete="email", type="email", placeholder="nombre@gmail.com") }}
+      {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <label for="{{ form.password.id }}">{{ form.password.label.text }}</label>
+      {{ form.password(autocomplete="new-password") }}
+      {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <label for="{{ form.confirm_password.id }}">{{ form.confirm_password.label.text }}</label>
+      {{ form.confirm_password(autocomplete="new-password") }}
+      {% for error in form.confirm_password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <button type="submit">Crear cuenta</button>
+    </form>
+    <p>¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Iniciar sesión</a></p>
+  </section>
+</main>
+{% endblock %}

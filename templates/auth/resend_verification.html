@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Confirmar cuenta · Ayudante personal{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card">
+    <h1>Reenviar confirmación</h1>
+    <p class="muted">Escribe tu correo y, si falta confirmar la cuenta, enviaremos otro enlace.</p>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <label for="{{ form.email.id }}">{{ form.email.label.text }}</label>
+      {{ form.email(autocomplete="email", type="email", placeholder="nombre@gmail.com") }}
+      {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <button type="submit">Enviar enlace</button>
+    </form>
+    <p><a href="{{ url_for('auth.login') }}">Volver al inicio de sesión</a></p>
+  </section>
+</main>
+{% endblock %}

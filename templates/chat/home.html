@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Mis conversaciones · Ayudante personal{% endblock %}
+{% block content %}
+<main class="workspace">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  <aside class="sidebar">
+    <a class="new-chat" href="{{ url_for('chat.home', new='1') }}">+ Nueva conversación</a>
+    <h2>Mis conversaciones</h2>
+    {% if chats %}
+      <nav class="chat-list" aria-label="Mis conversaciones">
+        {% for item in chats %}
+          <a class="chat-link {{ 'selected' if conversation and item.id == conversation.id else '' }}"
+             href="{{ url_for('chat.home', chat_id=item.id) }}">{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    {% else %}
+      <p class="muted">Tus conversaciones aparecerán aquí.</p>
+    {% endif %}
+    <p class="privacy-note">Solo tú puedes ver las conversaciones de esta cuenta.</p>
+  </aside>
+
+  <section class="chat-panel">
+    {% if conversation %}
+      <div class="conversation-heading">
+        <h1>{{ conversation.title }}</h1>
+        <form method="post" action="{{ url_for('chat.delete_chat', chat_id=conversation.id) }}"
+              data-confirm="¿Eliminar esta conversación?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button-link danger-link" type="submit">Eliminar</button>
+        </form>
+      </div>
+      <div class="messages" aria-live="polite">
+        {% for message in conversation.messages %}
+          <article class="message {{ message.role }}">
+            <p class="role-label">{{ 'Tú' if message.role == 'user' else 'Ayudante' }}</p>
+            <p class="message-text">{{ message.content }}</p>
+            {% if message.role == 'assistant' and message.source_title %}
+              <p class="citation">
+                {% if message.source_url %}
+                  Fuente: <a href="{{ message.source_url }}" target="_blank" rel="noopener noreferrer">{{ message.source_title }}</a>
+                {% else %}
+                  {{ message.source_title }}
+                {% endif %}
+              </p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p class="eyebrow">TU AYUDANTE PERSONAL</p>
+        <h1>¿Qué quieres saber?</h1>
+        <p class="muted">Puedo buscar en la web, resolver matemáticas o responder a partir de un PDF.</p>
+      </div>
+    {% endif %}
+
+    <form class="question-form" method="post"
+          action="{{ url_for('chat.send_message', chat_id=conversation.id) if conversation else url_for('chat.create_chat') }}"
+          enctype="multipart/form-data">
+      {{ form.hidden_tag() }}
+      <label for="{{ form.question.id }}">Tu pregunta</label>
+      {{ form.question(rows=3, maxlength=200, placeholder="Pregunta algo, escribe un cálculo o adjunta un PDF…") }}
+      {% for error in form.question.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <div class="form-actions">
+        <div>
+          <label class="file-label" for="{{ form.pdf.id }}">Adjuntar PDF (máximo 12 MB, hasta 80 páginas)</label>
+          {{ form.pdf(accept="application/pdf,.pdf") }}
+          <p class="hint">El PDF se procesa para responder y no se guarda; vuelve a adjuntarlo para otra pregunta.</p>
+        </div>
+        <button type="submit">Enviar</button>
+      </div>
+    </form>
+    <p class="disclaimer">La búsqueda web muestra un fragmento de una fuente; no genera una síntesis con IA. Los PDF escaneados requieren OCR y aún no están disponibles.</p>
+  </section>
+</main>
+{% endblock %}
